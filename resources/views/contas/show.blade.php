@@ -39,8 +39,14 @@
 
                     <dt class="col-sm-3">Situação</dt>
                     <dd class="col-sm-9">
-                        <a href="{{ route('conta.change-situation', ['contaSelecionadaId' => $conta->id]) }}">
-                            {!! '<span class="badge text-bg-' . $conta->situacaoConta->cor . ' ">' . $conta->situacaoConta->nome . '</span>' !!}</dd>
+                        <a id="situation"href="{{ route('conta.change-situation', ['contaSelecionadaId' => $conta->id]) }}"
+                            tabindex="0"
+                            role="button"
+                            data-bs-toggle="popover" 
+                            data-bs-trigger="hover" 
+                            title="Clique para alterar a situação" 
+                            data-bs-content="Opções: Paga, pendente e cancelada">
+                            {!! '<span class="badge text-bg-' . $conta->situacaoConta->cor . ' ">' . $conta->situacaoConta->nome . '</span>' !!}
                         </a>
                     <dt class="col-sm-3">Cliente desde</dt>
                     <dd class="col-sm-9">{{ \Carbon\Carbon::parse($conta->created_at)->format('d/m/Y H:i:s') }}
