@@ -137,8 +137,8 @@
                                         @method('delete')
                                         <button
                                             type="submit"
-                                            class="btn btn-danger btn-sm me-2"  
-                                            onclick="confirmarExclusao(event, '{{ $conta->id }}' )">
+                                            class="btn btn-danger btn-sm me-2 btnDelete"
+                                            data-delete-id="{{ $conta->id }}">
                                             
                                             Apagar
                                         </button>

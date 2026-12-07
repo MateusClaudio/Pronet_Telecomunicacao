@@ -25,25 +25,31 @@ if(input) {
     });
 }
 
-function confirmarExclusao(event, contaId) {
-    event.preventDefault();
-
-    Swal.fire({
-        title: 'Você deseja apagar?',
-        text: "Essa ação não poderar ser desfeita!",
-        icon: 'info',
-        showCancelButton: true,
-        cancelButtonText: 'Cancelar',
-        cancelButtonColor: '#0d6efd',
-        confirmButtonText: 'Confirmar',
-        confirmButtonColor: '#dc3545',
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Submete o formulário de exclusão
-            document.getElementById(`formExcluir${contaId}`).submit();
-        }
-    });
-}
+// Percorre todos os botões de exclusão
+document.querySelectorAll('.btnDelete').forEach(button => {
+    // Adiciona evento de clique ao botão
+       button.addEventListener('click', function(event) {
+        event.preventDefault();
+        // Obtém o ID do registro a ser excluído
+        var deleteId = this.getAttribute('data-delete-id');
+        
+        Swal.fire({
+            title: 'Você deseja apagar?',
+            text: "Essa ação não poderar ser desfeita!",
+            icon: 'info',
+            showCancelButton: true,
+            cancelButtonText: 'Cancelar',
+            cancelButtonColor: '#0d6efd',
+            confirmButtonText: 'Confirmar',
+            confirmButtonColor: '#dc3545',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Submete o formulário de exclusão
+                document.getElementById(`formExcluir${deleteId}`).submit();
+            }
+        });
+    })
+})
 
 // Quando carregar a pagina execute select2, com tema do bootstrap-5
 $(function() {
