@@ -5,7 +5,8 @@
  */
 
 // Importar o frameWork bootstrap
-import 'bootstrap';
+import * as bootstrap from 'bootstrap';
+window.bootstrap = bootstrap;
 
 // importar o jquery
 import jQuery from 'jquery';
