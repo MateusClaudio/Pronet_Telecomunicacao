@@ -51,6 +51,41 @@ document.querySelectorAll('.btnDelete').forEach(button => {
     })
 })
 
+// Percorre apenas a opção de enviar e-mail do dropdown de compartilhar
+const opcaoEnviarEmail = document.querySelector('.dropdown-item[href*="send-email"]');
+if (opcaoEnviarEmail) {
+    opcaoEnviarEmail.addEventListener('click', function() {
+        // Altera o texto do botão de enviar email para "Enviando..."
+        document.querySelectorAll('.btnSendEmail').forEach(btn => {
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span role="status"> Enviando...</span>';
+        });
+    });
+}
+
+// Percorre as opções de download do dropdown baixar
+const opcoesDownload = document.querySelectorAll('.dropdown-item[href*="gerar-"]');
+if (opcoesDownload.length) {
+    // Guarda o texto original do botão baixar para restaurar depois
+    const btnBaixar = document.querySelector('.btnBaixar');
+    const btnBaixarTextoOriginal = btnBaixar ? btnBaixar.innerHTML : '';
+
+    opcoesDownload.forEach(item => {
+        item.addEventListener('click', function() {
+            // Altera o texto do botão baixar para "Baixando..."
+            document.querySelectorAll('.btnBaixar').forEach(btn => {
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span role="status"> Baixando...</span>';
+            });
+
+            // Restaura o texto original após o download
+            setTimeout(() => {
+                document.querySelectorAll('.btnBaixar').forEach(btn => {
+                    btn.innerHTML = btnBaixarTextoOriginal;
+                });
+            }, 2000);
+        });
+    });
+}
+
 // Quando carregar a pagina execute select2, com tema do bootstrap-5
 $(function() {
     $('.select2').select2({
