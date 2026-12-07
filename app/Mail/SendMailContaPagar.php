@@ -32,7 +32,7 @@ class SendMailContaPagar extends Mailable
         $dataAtual = Carbon::now()->format('d/m/Y');
 
         return new Envelope(
-            subject: 'O pagamento para ' . $dataAtual . ' está vencido!',
+            subject: 'O pagamento para ' . $dataAtual,
         );
     }
 
@@ -43,6 +43,7 @@ class SendMailContaPagar extends Mailable
     {
         return new Content(
             view: 'emails.sendEmailContaPagar',
+            text: 'emails.sendEmailTextContaPagar'
         );
     }
 
