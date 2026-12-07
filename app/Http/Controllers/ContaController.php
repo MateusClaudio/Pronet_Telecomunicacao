@@ -110,7 +110,7 @@ class ContaController extends Controller
            $contaEditada = $contaSelecionadaId->update([
             'nome' => $request->nome,
             'valor' => str_replace( ',', '.', str_replace( '.', '', $request->valor) ),
-            'vencimento' => \Carbon\Carbon::createFromFormat('d/m/Y', $request->vencimento)->format('Y-m-d')
+            'vencimento' => $request->vencimento
         ]);
 
         // Salvar log
@@ -120,6 +120,7 @@ class ContaController extends Controller
         return redirect()->route('conta.show', ['contaSelecionadaId' => $contaSelecionadaId->id])->with('success', 'Registro editado com sucesso');
 
         } catch (Exception $error) {
+
             // Salvar Log
             Log::warning('Erro ao tentar editar registro', ['erro' => $error->getMessage()]);
 

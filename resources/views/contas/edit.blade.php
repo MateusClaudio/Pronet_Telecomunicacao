@@ -52,12 +52,12 @@
                     <div class="col-md-4 col-sm-12">
                         <label for="vencimento" class="form-label">Data de vencimento</label>
                         <input 
-                            type="text" 
+                            type="date" 
                             name="vencimento" 
                             class="form-control" 
                             id="vencimento" 
                             placeholder="Digite o vencimento"
-                            value="{{ old('vencimento', $conta->vencimento ? \Carbon\Carbon::parse($conta->vencimento)->format('d/m/Y') : '') }}">
+                            value="{{ old('vencimento', $conta->vencimento ? \Carbon\Carbon::parse($conta->vencimento)->format('Y-m-d') : '') }}">
                     </div>
 
                     <div class="col-md-4 col-sm-12">
