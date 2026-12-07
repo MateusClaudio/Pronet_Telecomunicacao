@@ -30,13 +30,16 @@
 
         <title>Pronet | Telecomunicações</title>
     </head>
-    <body>
+    <body style="background-color: #e7f0fd;">
         <header>
             <nav class="navbar navbar-light bg-light">
                 <div class="container">
                     <a class="navbar-brand d-flex" href="{{ route('conta.index') }}">
                         <img src="{{ asset('images/favicon.ico')}}">
-                        <h1 class="">Pronet - Subúrbio Telecomunicações</h1>
+                        <h1 style="margin-left: 20px; 
+                            font-size: 30px;">
+                            Pronet - Subúrbio Telecomunicações
+                        </h1>
                     </a>
                 </div>
             </nav>
