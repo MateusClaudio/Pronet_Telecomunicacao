@@ -1,3 +1,82 @@
+# Pronet - Subúrbio Telecomunicações
+
+Sistema web para gestão de contas de clientes de uma empresa de telecomunicações, desenvolvido com **Laravel 10**, **Bootstrap 5** e **Vite**.
+
+## Funcionalidades
+
+### Gestão de contas (CRUD)
+- Cadastro de contas com nome, valor, vencimento e situação
+- Listagem paginada (10 registros por página)
+- Visualização de detalhes da conta
+- Edição de registros
+- Exclusão com confirmação (SweetAlert2) e Soft Deletes
+- Máscara de valor monetário no formulário
+
+### Pesquisa e filtros
+- Filtro por nome (busca parcial)
+- Filtro por período (data de início e fim)
+- Limpar filtros
+
+### Situação da conta
+- Alteração rápida da situação ao clicar no badge
+- Situações com nome e cor (badges coloridos do Bootstrap)
+
+### Exportação
+- Relatório em PDF (domPDF)
+- Exportação em CSV (compatível com Excel, com total)
+- Exportação em Word (PHPWord)
+
+### E-mail
+- Envio de e-mail das contas com vencimento no dia
+
+### Interface
+- Layout responsivo com Bootstrap 5
+- Select2 com tema Bootstrap 5
+- Alertas de feedback (sucesso/erro)
+- Localização pt-BR
+
+## Stack
+
+**Backend**
+- PHP 8.1+
+- Laravel 10
+- MySQL
+- barryvdh/laravel-dompdf (PDF)
+- phpoffice/phpword (Word)
+- lucascudo/laravel-pt-br-localization (pt-BR)
+
+**Frontend**
+- Vite 4
+- Bootstrap 5
+- jQuery
+- Select2 + select2-bootstrap-5-theme
+- SweetAlert2
+- Sass
+
+## Rotas
+
+| Método | Rota | Nome |
+|---|---|---|
+| GET | /index-conta | conta.index |
+| GET | /create-conta | conta.create |
+| POST | /store-conta | conta.store |
+| GET | /show-conta/{id} | conta.show |
+| GET | /edit-conta/{id} | conta.edit |
+| PUT | /update-conta/{id} | conta.update |
+| DELETE | /destroy-conta/{id} | conta.destroy |
+| GET | /change-situation-conta/{id} | conta.change-situation |
+| GET | /gerar-pdf-conta | conta.gerar-pdf |
+| GET | /gerar-csv-conta | conta.gerar-csv |
+| GET | /gerar-word-conta | conta.gerar-word |
+| GET | /send-email-pendente-conta | conta.send-email-pendente |
+
+## Modelos e banco de dados
+
+- **Conta** (`contas`): nome, valor, vencimento, situacao_conta_id; usa Soft Deletes; pertence a uma `SituacaoConta`.
+- **SituacaoConta** (`situacoes_contas`): nome e cor; possui muitas `Conta` (1:N).
+
+
+
 ## Requisitos
 
 * PHP 8.2 +
@@ -62,28 +141,28 @@ Instalar a biblioteca para gerar PDF
 composer require barryvdh/laravel-dompdf
 ```
 
-Instalar a biblioteca para as caixas de dialogo SweetAlert2
-```
-Opcional: npm install sweetalert2
+### Dependências de front (npm)
 
-Atual: CDN - 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+Instalar todas de uma vez:
 ```
-
-Instalar a biblioteca para o Select2
-```
-npm install select2
-```
-Instalar o jQuery
-```
-npm install jquery
+npm install
 ```
 
-Instalar o tema do Bootstrap 5 para o select2
+Ou individualmente, se necessário:
 ```
-npm install select2-bootstrap-5-theme
+npm install jquery select2 select2-bootstrap-5-theme sweetalert2 bootstrap @popperjs/core
 ```
-Instalar a dependência para gerar word
+
+> Não há mais dependência de CDN — tudo é empacotado pelo Vite.
+
+### Geração de arquivos
+
+PDF (domPDF):
+```
+composer require barryvdh/laravel-dompdf
+```
+
+Word (PHPWord):
 ```
 composer require phpoffice/phpword
 ```
