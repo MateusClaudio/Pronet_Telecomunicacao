@@ -13,6 +13,13 @@
     </script>
 @endif
 
+@if( session()->has('error') )
+    <div class="alert alert-danger m-3" id="alertError" role="alert">
+        {{ session('error') }}
+    </div>
+@endif
+
+{{-- Alerta de erro de validação --}}
 @if($errors->any())
     <div class="alert alert-danger m-3" id="alertDanger" role="alert">
         @foreach($errors->all() as $error)
