@@ -74,6 +74,22 @@
                             </li>
                         </ul>
                     </div>
+                    <div class="dropdown">
+                        <button class="btn btn-success btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 -960 960 960">
+                                <path d="M720-80q-50 0-85-35t-35-85q0-7 1-14.5t3-13.5L322-392q-17 15-38 23.5t-44 8.5q-50 0-85-35t-35-85q0-50 35-85t85-35q23 0 44 8.5t38 23.5l282-164q-2-6-3-13.5t-1-14.5q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35q-23 0-44-8.5T638-672L356-508q2 6 3 13.5t1 14.5q0 7-1 14.5t-3 13.5l282 164q17-15 38-23.5t44-8.5q50 0 85 35t35 85q0 50-35 85t-85 35Z"/>
+                            </svg>
+                            Compartilhar
+                        </button>
+                        <ul class="dropdown-menu">
+                            <a class="dropdown-item" href="{{ route('conta.send-email-pendente') }}">
+                                E-mail
+                            </a>
+                            <a class="dropdown-item" href="#">
+                                WhatsApp
+                            </a>
+                        </ul>
+                    </div>
                 </div>
             </div>
            
