@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use PhpOffice\PhpWord\PhpWord;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Exception;
 use App\Http\Requests\ContaRequest;
@@ -240,4 +241,83 @@ class ContaController extends Controller
         return response()->download($csvNomeDoArquivo, 'relatorio_contas.csv' . Str::ulid() . '.');
 
     }
+
+    public function gerarWord(Request $request) 
+    {
+        // Filtra os dados pelo campo de pessquisa
+        $contas = Conta::when($request->has('nome'), function($whenQuery) use($request) {
+            $whenQuery->where('nome', 'like', '%' . $request->nome . '%');
+        })
+        // Filtra os dados pela data de início
+        ->when($request->filled('data_inicio'), function($whenQuery) use($request) {
+            $whenQuery->where('vencimento', '>=', \Carbon\Carbon::parse($request->data_inicio)->format
+            ('Y-m-d'));
+        })
+        // Filtra os dados pela data fim
+        ->when($request->filled('data_fim'), function($whenQuery) use($request) {
+            $whenQuery->where('vencimento', '<=', \Carbon\Carbon::parse($request->data_fim)->format
+            ('Y-m-d'));
+        })
+        ->with('situacaoConta')
+        ->orderBy('vencimento')
+        ->get();
+
+        $totalValor = $contas->sum('valor');
+        
+        // Criar uma instancia do PhpWord
+        $phpWord = new PhpWord();
+
+        // Adicionar o contéudo do Word
+        $section = $phpWord->addSection();
+
+        // Adicionar uma tabela
+        $table = $section->addTable();
+
+        // Definir as configurações de borda
+        $borderStyle = [
+            'borderSize' => 6,
+            'borderColor' => '000000',
+        ];
+
+        // Adicionar o cabeçalho da tabela
+        $table->addRow();
+        $table->addCell(2000, $borderStyle)->addText('ID');
+        $table->addCell(4000, $borderStyle)->addText('Nome');
+        $table->addCell(3000, $borderStyle)->addText('Vencimento');
+        $table->addCell(3000, $borderStyle)->addText('Situação');
+        $table->addCell(3000, $borderStyle)->addText('Valor');
+
+        // Ler os registros recuperados do banco de dados 
+        foreach($contas as $conta) {
+
+            // Adicionar a linha na tabela
+            $table->addRow();
+            $table->addCell(2000, $borderStyle)->addText($conta->id);
+            $table->addCell(4000, $borderStyle)->addText($conta->nome);
+            $table->addCell(3000, $borderStyle)->addText(\Carbon\Carbon::parse($conta->vencimento)->tz('America/Sao_Paulo')->format('d/m/Y'));
+            $table->addCell(3000, $borderStyle)->addText($conta->situacaoConta->nome);
+            $table->addCell(3000, $borderStyle)->addText(number_format($conta->valor, 2, ',', '.'));
+        }
+
+        // Adicionar o rodapé da tabela
+        $table->addRow();
+        $table->addCell(2000, $borderStyle)->addText('');
+        $table->addCell(4000, $borderStyle)->addText('');
+        $table->addCell(3000, $borderStyle)->addText('');
+        $table->addCell(3000, $borderStyle)->addText('Total');
+        $table->addCell(3000, $borderStyle)->addText(number_format($totalValor, 2, ',', '.'));
+    
+        // Criar o nome do arquivo
+        $filename = 'relatorio_contas.docx';
+
+        // Obter o caminho completo onde o arquivo gerado pelo phpWord será salvo
+        $savePath = storage_path($filename);
+
+        // Salvar o arquivo
+        $phpWord->save($savePath);
+
+        // Força o download do arquivo gerado e exclui o arquivo após o download
+        return response()->download($savePath)->deleteFileAfterSend(true);
+    }
+
 }
