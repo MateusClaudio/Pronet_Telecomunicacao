@@ -27,7 +27,7 @@
                     </div>
 
                     <div class="col-md-3 col-sm-12 mt-3 pt-3">
-                        <button type="submit" class="btn btn-primary bt-sm">Pesquisar</button>
+                        <button type="submit" class="btn btn-info bt-sm">Pesquisar</button>
                         <a href="{{ route('conta.index') }}" class="btn btn-secondary bt-sm">Limpar</a>
                     </div>
 
@@ -45,7 +45,7 @@
                 <div class="actions d-flex gap-2 align-items-center">
                     <span>
                         <a 
-                            class="btn btn-success btn-sm" 
+                            class="btn btn-primary btn-sm" 
                             href="{{ route('conta.create') }}">
                             Cadastrar nova conta
                         </a> 
